@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRM Mock Test - Operational Risk and Resilience</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --danger-color: #e53e3e;
+            --bg-color: #f7fafc;
+            --text-color: #2d3748;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            max-width: 850px;
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 40px;
+            box-sizing: border-box;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .btn:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        /* Quiz Screen */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .options li {
+            background-color: #edf2f7;
+            border: 2px solid #e2e8f0;
+            border-radius: 4px;
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .options li:hover {
+            background-color: #e6fffa;
+            border-color: var(--secondary-color);
+        }
+
+        .options li.selected {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+        }
+
+        .quiz-footer {
+            text-align: right;
+            margin-top: 25px;
+        }
+
+        /* Results Screen */
+        .result-screen {
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 28px;
+            margin: 20px 0;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .review-container {
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .review-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 6px;
+            background-color: #f8fafc;
+            border-left: 5px solid #cbd5e0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .review-item.correct {
+            border-left-color: var(--success-color);
+        }
+
+        .review-item.incorrect {
+            border-left-color: var(--danger-color);
+        }
+
+        .review-question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .review-answer {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .review-reference {
+            margin-top: 15px;
+            font-size: 13.5px;
+            color: #4a5568;
+            background-color: #edf2f7;
+            padding: 10px;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        .correct-text {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .incorrect-text {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="start-screen" class="start-screen">
+            <h1>FRM Mock Test</h1>
+            <h2>Operational Risk and Resilience</h2>
+            <p>This exam simulator evaluates your knowledge based on the FRM Part II - Book 3 curriculum.</p>
+            <div style="text-align: left; display: inline-block; background: #edf2f7; padding: 20px; border-radius: 8px; margin-top: 15px;">
+                <p><strong>Exam Details:</strong></p>
+                <ul>
+                    <li>10 multiple-choice questions (4 options each).</li>
+                    <li>Select the single best answer for each question.</li>
+                    <li>No negative scoring for incorrect answers.</li>
+                    <li>Syllabus references are provided at the end of the test.</li>
+                </ul>
+            </div>
+            <br>
+            <button class="btn" onclick="startQuiz()">Start Exam</button>
+        </div>
+
+        <div id="quiz-screen" class="hide">
+            <div class="quiz-header">
+                <span id="question-tracker">Question 1 of 10</span>
+                <span>Current Score: <span id="current-score">0</span></span>
+            </div>
+            <div id="question-container">
+                <div class="question-text" id="question-text">Question goes here</div>
+                <ul class="options" id="options-list">
+                    </ul>
+            </div>
+            <div class="quiz-footer">
+                <button class="btn" id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <div id="result-screen" class="hide">
+            <h1>Exam Results</h1>
+            <div class="score-display">You scored <span id="final-score">0</span> out of 10 (<span id="percentage">0</span>%)</div>
+            <p id="result-message"></p>
+            
+            <div class="review-container" id="review-container">
+                <h3>Question Review & References:</h3>
+                </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="location.reload()">Retake Exam</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "According to the Basel II event risk categories, which category most likely results in the greatest loss severity for a financial institution, despite having a lower frequency of occurrence compared to execution errors?",
+                options: [
+                    "External fraud (EF)",
+                    "Clients, products, and business practices (CPBP)",
+                    "Employment practices and workplace safety (EPWS)",
+                    "Damage to physical assets (DPA)"
+                ],
+                answer: 1,
+                reference: "Book 3, Reading 42, Module 42.1 (Operational Risk Categories)"
+            },
+            {
+                question: "Which characteristic of operational risk best identifies the concept that operational risk cannot be fully eliminated through traditional methods such as avoidance, hedging, or insurance, and that there will always be some residual risk?",
+                options: [
+                    "Interconnected",
+                    "Dynamic",
+                    "Idiosyncratic",
+                    "Heterogeneous"
+                ],
+                answer: 2,
+                reference: "Book 3, Reading 42, Module 42.2 (Operational Risk Characteristics)"
+            },
+            {
+                question: "Under the Basel II regulatory framework, which Pillar is specifically intended to address regulatory capital for risks not explicitly considered in Pillar 1, such as concentration, compliance, and governance risks?",
+                options: [
+                    "Pillar 1: Regulatory Capital",
+                    "Pillar 2: Supervisory Review Process",
+                    "Pillar 3: Market Discipline",
+                    "Pillar 4: Internal Controls"
+                ],
+                answer: 1,
+                reference: "Book 3, Reading 43, Module 43.1 (Operational Risk Regulation and Governance)"
+            },
+            {
+                question: "A bank has a Business Indicator (BI) of EUR 900 million. Under the standardized approach for calculating operational risk capital, what percentage is used to calculate the Business Indicator Component (BIC)?",
+                options: [
+                    "12%",
+                    "15%",
+                    "18%",
+                    "20%"
+                ],
+                answer: 0,
+                reference: "Book 3, Reading 43, Module 43.1 (Operational Risk Regulation and Governance)"
+            },
+            {
+                question: "Within the three lines of defense model for operational risk governance, which function is considered the 'second line of defense'?",
+                options: [
+                    "The business unit management or risk owners (front line).",
+                    "The objective internal audit of work performed by the firm.",
+                    "The independent corporate operational risk function (CORF) that oversees and questions the front line.",
+                    "The external regulators and supervisory authorities."
+                ],
+                answer: 2,
+                reference: "Book 3, Reading 43, Module 43.2 (Three Lines of Defense, Risk Appetite, and Risk Culture)"
+            },
+            {
+                question: "Which of the following risk identification tools is considered a bottom-up approach rather than a top-down approach?",
+                options: [
+                    "Horizon scanning and PESTLE analysis",
+                    "Analysis of emerging risks at the executive level",
+                    "Process mapping and risk and control self-assessments (RCSAs)",
+                    "Risk wheel analysis in board brainstorming sessions"
+                ],
+                answer: 2,
+                reference: "Book 3, Reading 44, Module 44.1 (Identifying Operational Risks)"
+            },
+            {
+                question: "According to the Basel operational risk taxonomy, which of the following is an example of a Level 1 risk category?",
+                options: [
+                    "Unauthorized activity",
+                    "Internal Fraud",
+                    "Theft and fraud",
+                    "Hacking damage"
+                ],
+                answer: 1,
+                reference: "Book 3, Reading 44, Module 44.2 (Operational Risk Taxonomies)"
+            },
+            {
+                question: "An investor records its investments on its internal systems and reconciles them with the investment listing on the brokerage statement each month to identify any discrepancies. This reconciliation is best described as which type of control?",
+                options: [
+                    "Preventive control",
+                    "Detective control",
+                    "Corrective control",
+                    "Directive control"
+                ],
+                answer: 1,
+                reference: "Book 3, Reading 44, Module 44.2 (Operational Risk Taxonomies - Controls)"
+            },
+            {
+                question: "The Basel Committee on Banking Supervision (BCBS) requires banks to use at least how many years of historical aggregate operational loss data to meet operational risk disclosure and modeling requirements?",
+                options: [
+                    "3 years",
+                    "5 years",
+                    "7 years",
+                    "10 years"
+                ],
+                answer: 3,
+                reference: "Book 3, Reading 45, Module 45.1 (Operational Loss Data and Qualitative Risk Assessment)"
+            },
+            {
+                question: "What is the primary difference between an operational resilience framework and traditional business continuity management (BCM)?",
+                options: [
+                    "BCM emphasizes continuity of each business process, while resilience focuses specifically on 'important business services' subject to impact tolerances.",
+                    "BCM focuses on long-term profitability, whereas resilience focuses solely on short-term liquidity.",
+                    "Resilience is an IT-only framework, while BCM covers only human resources.",
+                    "There is no difference; regulators use BCM and operational resilience interchangeably."
+                ],
+                answer: 0,
+                reference: "Book 3, Reading 45, Module 45.3 (Operational Risk Capital and Resilience)"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionText = document.getElementById('question-text');
+        const optionsList = document.getElementById('options-list');
+        const questionTracker = document.getElementById('question-tracker');
+        const currentScoreDisplay = document.getElementById('current-score');
+        const nextBtn = document.getElementById('next-btn');
+        const reviewContainer = document.getElementById('review-container');
+
+        function startQuiz() {
+            startScreen.classList.add('hide');
+            quizScreen.classList.remove('hide');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const currentQ = questions[currentQuestionIndex];
+            questionText.textContent = `${currentQuestionIndex + 1}. ${currentQ.question}`;
+            questionTracker.textContent = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            
+            optionsList.innerHTML = '';
+            
+            currentQ.options.forEach((option, index) => {
+                const li = document.createElement('li');
+                li.textContent = option;
+                li.onclick = () => selectOption(index, li);
+                optionsList.appendChild(li);
+            });
+
+            nextBtn.disabled = true;
+        }
+
+        function selectOption(selectedIndex, element) {
+            const options = optionsList.querySelectorAll('li');
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            element.classList.add('selected');
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            nextBtn.disabled = false;
+        }
+
+        function nextQuestion() {
+            if (userAnswers[currentQuestionIndex] === questions[currentQuestionIndex].answer) {
+                score++;
+                currentScoreDisplay.textContent = score;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizScreen.classList.add('hide');
+            resultScreen.classList.remove('hide');
+
+            document.getElementById('final-score').textContent = score;
+            const percentage = (score / questions.length) * 100;
+            document.getElementById('percentage').textContent = percentage;
+
+            const message = document.getElementById('result-message');
+            if (percentage >= 80) {
+                message.innerHTML = "<strong style='color: var(--success-color);'>Excellent work! You demonstrate a solid understanding of the FRM Operational Risk framework.</strong>";
+            } else if (percentage >= 50) {
+                message.innerHTML = "<strong style='color: var(--secondary-color);'>Good effort, but there is still room for improvement on core concepts.</strong>";
+            } else {
+                message.innerHTML = "<strong style='color: var(--danger-color);'>We recommend a thorough review of the Operational Risk and Resilience readings.</strong>";
+            }
+
+            generateReview();
+        }
+
+        function generateReview() {
+            questions.forEach((q, index) => {
+                const userAnswerIndex = userAnswers[index];
+                const isCorrect = userAnswerIndex === q.answer;
+                
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = `review-item ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                let reviewHTML = `
+                    <div class="review-question">Q${index + 1}. ${q.question}</div>
+                    <div class="review-answer">
+                        Your answer: <span class="${isCorrect ? 'correct-text' : 'incorrect-text'}">
+                        ${userAnswerIndex !== undefined ? q.options[userAnswerIndex] : 'No answer selected'}</span>
+                    </div>
+                `;
+
+                if (!isCorrect) {
+                    reviewHTML += `
+                    <div class="review-answer">
+                        Correct answer: <span class="correct-text">${q.options[q.answer]}</span>
+                    </div>`;
+                }
+
+                // Aquí añadimos la referencia de la página/módulo extraída del temario
+                reviewHTML += `
+                    <div class="review-reference">
+                        <strong>📖 Curriculum Reference:</strong> ${q.reference}
+                    </div>
+                `;
+
+                reviewDiv.innerHTML = reviewHTML;
+                reviewContainer.appendChild(reviewDiv);
+            });
+        }
+    </script>
+</body>
+</html>
